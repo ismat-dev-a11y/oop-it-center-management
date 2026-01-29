@@ -1,54 +1,39 @@
-# Masala nomi
-"""
-IT Students Management
-"""
+from bank import Bank
 
-class Person:
-    def __init__(self, name):
-        self.name = name
+bank = Bank()
 
-    def get_payment_info(self):
-        return "Payment info not available"
+while True:
+    print("\n1.Create account")
+    print("2.Deposit")
+    print("3.Withdraw")
+    print("4.Show accounts")
+    print("5.Exit")
 
+    choice = input("Choose: ")
 
-class Student(Person):
-    def __init__(self, name, course_price, paid_amount):
-        super().__init__(name)
-        self.course_price = course_price
-        self.paid_amount = paid_amount
+    if choice == "1":
+        name = input("Owner name: ")
+        bank.create_account(name)
 
-    def get_payment_info(self):
-        if self.paid_amount >= self.course_price:
-            return f"{self.name} has fully paid the course ✅"
-        else:
-            debt = self.course_price - self.paid_amount
-            return f"{self.name} has a debt of {debt} so'm ❌"
+    elif choice == "2":
+        name = input("Owner: ")
+        acc = bank.find_account(name)
+        if acc:
+            amount = int(input("Amount: "))
+            acc.deposit(amount)
+            bank.save()
 
+    elif choice == "3":
+        name = input("Owner: ")
+        acc = bank.find_account(name)
+        if acc:
+            amount = int(input("Amount: "))
+            acc.withdraw(amount)
+            bank.save()
 
-class Mentor(Person):
-    def __init__(self, name, salary, bonus):
-        super().__init__(name)
-        self.salary = salary
-        self.bonus = bonus
+    elif choice == "4":
+        for acc in bank.accounts:
+            print(acc.owner, acc.balance)
 
-    def get_payment_info(self):
-        total_salary = self.salary + self.bonus
-        return f"{self.name}'s total salary is {total_salary} so'm 💰"
-
-
-mentor_name = input("Mentor name? ")
-salary = int(input("Base salary: "))
-bonus = int(input("Bonus: "))
-
-mentor = Mentor(mentor_name, salary, bonus)
-
-student_name = input("Student name? ")
-course_price = int(input("Course price? "))
-student_money = int(input("Student paid amount? "))
-
-student = Student(student_name, course_price, student_money)
-
-people = [mentor, student]
-
-for person in people:
-    print(person.get_payment_info())
+    elif choice == "5":
+        break
